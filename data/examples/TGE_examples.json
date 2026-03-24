@@ -1,0 +1,27 @@
+{
+  "question": "The solutions of x^2-5x+6=0 are r and s. What is r+s?",
+  "original_solution": "Factor the quadratic: x^2-5x+6=(x-2)(x-3).\nSo the solutions are r=2 and s=3.\nTherefore r+s=2+3=5.\n#### 5",
+  "original_answer": "5",
+  "number_root_errors": 1,
+  "transformed_solution": "Factor the quadratic: x^2-5x+6=(x-2)(x-3).\nSo the solutions are r=2 and s=3.\nTherefore the answer is 2,3.\n#### 2,3",
+  "transformed_answer": "2,3",
+  "wrong_steps": [3],
+  "root_errors": [
+    {
+      "step": 3,
+      "type": "TGE",
+      "reason": "The solution returns a related object instead of the exact target quantity asked in the problem.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 3,
+      "source_type": "TGE",
+      "affected_steps": [],
+      "propagation_logic": "The final step correctly identifies the roots but answers with the roots themselves instead of their sum."
+    }
+  ],
+  "description": "One root error is injected."
+}

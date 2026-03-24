@@ -1,0 +1,19 @@
+ERROR_TYPE_DEFINITIONS = """
+CA: Change only the numerical result of a calculation while keeping operands and operators unchanged.
+CO: Introduce an incorrect counting or enumeration result.
+CV: Replace a referenced quantity from the question with an incorrect one.
+HA: Add unsupported information not given in the problem.
+UC: Apply an incorrect unit conversion.
+OP: Use an incorrect mathematical operator.
+FC: Apply an inappropriate formula or mathematical concept.
+MS: Omit a necessary reasoning step.
+CS: Introduce inconsistency with previous reasoning steps.
+LR: The inference from given conditions or previous steps to the next conclusion is logically invalid, even when the numbers or formulas themselves may appear plausible.
+"""
+
+SME: Symbolic Manipulation Error — the solution makes an incorrect algebraic or symbolic transformation, such as expansion, factorization, substitution, simplification, or equation rearrangement.
+GDI: Geometric/Diagram Interpretation Error — the solution misinterprets geometric relations, diagram information, graph features, or spatial properties from the problem.
+CPC: Combinatorial/Probability Principle Error — the solution incorrectly applies counting, combinatorial, or probability principles, such as ordering, overcounting, independence, or case enumeration.
+CCE: Case/Constraint Exhaustiveness Error — the solution fails to consider all necessary cases, boundary conditions, variable constraints, or validity checks required by the problem.
+ACE: Auxiliary Construction Error — the solution introduces an unsuitable auxiliary point, line, variable, substitution, parameterization, or intermediate structure that leads the reasoning onto an invalid path.
+TGE: Target Goal Error — the solution correctly or partially solves for a related quantity, intermediate object, or nearby target, but not for the exact quantity or object asked in the problem.

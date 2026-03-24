@@ -1,0 +1,27 @@
+{
+  "question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+  "original_solution": "Natalia sold 48/2 = 24 clips in May.\nNatalia sold 48+24 = 72 clips altogether in April and May.\n#### 72",
+  "original_answer": 72.0,
+  "number_root_errors": 1,
+  "transformed_solution": "Natalia sold 48/2 = 12 clips in May.\nNatalia sold 48+12 =60  clips altogether in April and May. \n#### 60",
+  "transformed_answer": 60.0,
+  "wrong_steps": [1, 2],
+  "root_errors": [
+    {
+      "step": 1,
+      "type": "CA",
+      "reason": "The numerical result of the calculation is modified.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 1,
+      "source_type": "CA",
+      "affected_steps": [2],
+      "propagation_logic": "Here, the 48/2 in step 1 is wrongly calculated as 12. It should be noted that step 2 needs to use the result of step 1, so the original 48+24 will be changed to 48+12. So, it should be noted that if a step is miscalculated, subsequent steps will inherit its error and use the number of miscalculations to further calculate. Futhermore, step 2 needs to be calculated correctly, and you should only consider one step error."
+    }
+  ],
+  "description": "One root error is injected."
+}

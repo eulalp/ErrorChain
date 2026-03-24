@@ -1,0 +1,27 @@
+{
+  "question": "Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read?",
+  "original_solution": "Julie read 12 x 2 = 24 pages today.\nSo she was able to read a total of 12 + 24 = 36 pages since yesterday.\nThere are 120 - 36 = 84 pages left to be read.\nSince she wants to read half of the remaining pages tomorrow, then she should read 84 / 2 = 42 pages.\n#### 42",
+  "original_answer": 42,
+  "number_root_errors": 1,
+  "transformed_solution": "Julie read 12 x 2 = 24 pages today.\nSince today she read twice as many pages as yesterday, the total number of pages read in the two days is 2 x 12 = 24 pages.\nThere are 120 - 24 = 96 pages left to be read.\nSince she wants to read half of the remaining pages tomorrow, then she should read 96 / 2 = 48 pages.\n#### 48",
+  "transformed_answer": 48,
+  "wrong_steps": [2, 3, 4],
+  "root_errors": [
+    {
+      "step": 2,
+      "type": "LR",
+      "reason": "The inference from given conditions or previous steps to the next conclusion is logically invalid, even when the numbers or formulas themselves may appear plausible.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 2,
+      "source_type": "LR",
+      "affected_steps": [3, 4],
+      "propagation_logic": "The error is a logical reasoning error in step 2. 'Today she read twice as many pages as yesterday' means today's reading is 24 pages, not that the total reading over the two days is 24 pages. The calculation 2 x 12 = 24 is correct, but the inference is logically invalid. Because of this wrong conclusion, the remaining pages and the final answer in step 3 and step 4 are both affected."
+    }
+  ],
+  "description": "One root error is injected."
+}

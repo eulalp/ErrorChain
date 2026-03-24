@@ -1,0 +1,27 @@
+{
+  "question": "A circle has radius 5. What is its diameter?",
+  "original_solution": "The diameter of a circle is twice the radius.\nSo the diameter is 2 * 5 = 10.\n#### 10",
+  "original_answer": "10",
+  "number_root_errors": 1,
+  "transformed_solution": "The diameter of a circle is the same as the radius.\nSo the diameter is 5.\n#### 5",
+  "transformed_answer": "5",
+  "wrong_steps": [1, 2],
+  "root_errors": [
+    {
+      "step": 1,
+      "type": "GDI",
+      "reason": "The geometric relation between radius and diameter is interpreted incorrectly.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 1,
+      "source_type": "GDI",
+      "affected_steps": [2],
+      "propagation_logic": "Because the circle relationship is misinterpreted in step 1, step 2 uses the wrong geometric relation to compute the answer."
+    }
+  ],
+  "description": "One root error is injected."
+}

@@ -1,0 +1,27 @@
+{
+  "question": "A $100$-gon $P_1$ is drawn in the Cartesian plane.  The sum of the $x$-coordinates of the $100$ vertices equals 2009.  The midpoints of the sides of $P_1$ form a second $100$-gon, $P_2$.  Finally, the midpoints of the sides of $P_2$ form a third $100$-gon, $P_3$.  Find the sum of the $x$-coordinates of the vertices of $P_3$.",
+  "original_solution": "Let the $x$-coordinates of the vertices of $P_1$ be $x_1,x_2,\\ldots,x_{100}$.\n  Then, by the midpoint formula, the $x$-coordinates of the vertices of $P_2$ are $\\frac{x_1+x_2}2,\\frac{x_2+x_3}2,\\ldots,\\frac{x_{100}+x_1}2 $.\n  The sum of these equals $\\frac{2x_1+2x_2+\\cdots +2x_{100}}2=x_1+x_2+\\cdots+x_{100}$.\n  Similarly, the sum of the $x$-coordinates of the vertices of $P_3$ equals the sum of the $x$-coordinates of the vertices of  $P_2$.\n  Thus the desired answer is $\\boxed{2009}$.\n#### 2009",
+  "original_answer": 2009,
+  "number_root_errors": 1,
+  "transformed_solution": "Let the $x$-coordinates of the vertices of $P_1$ be $x_1,x_2,\\ldots,x_{100}$.\n  Then, by the midpoint formula, the $x$-coordinates of the vertices of $P_2$ are $\\frac{x_1+x_2}2,\\frac{x_2+x_3}2,\\ldots,\\frac{x_{100}+x_1}2 $.\n  The sum of these equals $\\frac{2x_1+2x_2+\\cdots +2x_{100}}2=\\frac{x_1+x_2+\\cdots+x_{100}}{2}$.\n  Similarly, the sum of the $x$-coordinates of the vertices of $P_3$ equals the sum of the $x$-coordinates of the vertices of  $P_2$.\n  Thus the desired answer is $\\boxed{\\frac{2009}{2}}$.\n#### 1004.5",
+  "transformed_answer": 1004.5,
+  "wrong_steps": [3, 4, 5],
+  "root_errors": [
+    {
+      "step": 3,
+      "type": "CA",
+      "reason": "The simplification of the sum of the midpoint x-coordinates is altered so that dividing by 2 is handled incorrectly, producing half the correct total instead of preserving the original sum.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 3,
+      "source_type": "CA",
+      "affected_steps": [4, 5],
+      "propagation_logic": "Once the sum for the vertices of P2 is incorrectly computed, the next step copies that incorrect total to P3, and the final answer uses the propagated wrong value."
+    }
+  ],
+  "description": "There is one root error at step 3, where a calculation error is introduced in simplifying the sum of the midpoint x-coordinates. Steps 4 and 5 are wrong only because they propagate that incorrect total: step 4 transfers the mistaken P2 sum to P3, and step 5 uses that propagated value as the final answer."
+}

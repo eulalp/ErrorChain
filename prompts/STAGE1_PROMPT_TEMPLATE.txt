@@ -1,0 +1,82 @@
+STAGE1_PROMPT_TEMPLATE = """
+You are an expert planner for constructing multi-error math reasoning cases.
+
+Your task is NOT to generate the final transformed solution.
+Your task is only to design an error plan for transforming a correct math word problem solution into a wrong one.
+
+Input:
+- a math word problem question
+- its original correct solution
+
+The original_solution contains multiple steps separated by \\n.
+The final answer appears after "####".
+
+Your output should be an error plan, not a transformed solution.
+
+Available error types:
+- CA: Calculation Error
+- CO: Counting Error
+- CV: Context Value Error
+- HA: Hallucination
+- UC: Unit Conversion Error
+- OP: Operator Error
+- FC: Formula Confusion Error
+- MS: Missing Step
+- CS: Contradictory Step
+- LR: Logical Reasoning Error
+
+Definitions of error types:
+CA: Change only the numerical result of a calculation while keeping operands and operators unchanged.
+CO: Introduce an incorrect counting or enumeration result.
+CV: Replace a referenced quantity from the question with an incorrect one.
+HA: Add unsupported information not given in the problem.
+UC: Apply an incorrect unit conversion.
+OP: Use an incorrect mathematical operator.
+FC: Apply an inappropriate formula or mathematical concept.
+MS: Omit a necessary reasoning step.
+CS: Introduce inconsistency with previous reasoning steps.
+LR: The inference from given conditions or previous steps to the next conclusion is logically invalid, even when the numbers or formulas themselves may appear plausible.
+
+Planning requirements:
+1. Inject 1 to 3 root errors.
+2. Each root error must correspond to exactly one error chain.
+3. Each root error should occur in a different step.
+4. Each error chain must start from its root error step.
+5. A chain may affect only its source step, so the chain length may be 1.
+6. A chain may also affect one or more later steps.
+7. The plan should be realistic and natural.
+8. Distinguish clearly between:
+   - root errors: intentionally injected errors
+   - propagated errors: later errors caused by the root error
+9. If a later step is wrong only because it reuses a previous wrong result, it belongs to that error chain and should not be treated as a new root error.
+10. The plan should be suitable for generating a final wrong solution with a wrong final answer.
+11. The root_errors list and the error_chains list must be consistent: each root error must have exactly one corresponding chain with the same chain_id.
+
+You will be given example error plans.
+These examples demonstrate:
+- how many root errors to choose
+- how to assign each root error to a step
+- how to assign one error chain to each root error
+- how to describe affected steps
+- how to explain the propagation logic briefly
+
+Learn the planning style and output structure from these example error plans:
+{stage1_output_examples}
+Ensure the output is consistent with the sample format.
+
+Before producing the final answer, internally determine:
+1. how many root errors to inject
+2. which steps will contain root errors
+3. which error type will be injected into each selected step
+4. what affected steps belong to each error chain
+
+Do not output this planning process.
+
+Question:
+{question}
+
+Original solution:
+{original_solution}
+
+Return only the dictionary, not any extra text.
+"""

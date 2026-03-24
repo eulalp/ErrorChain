@@ -1,0 +1,27 @@
+{
+  "question": "How many ways are there to choose 2 students from 5 students?",
+  "original_solution": "Choosing 2 students from 5 is a combination problem.\nSo the number of ways is C(5,2) = 10.\n#### 10",
+  "original_answer": "10",
+  "number_root_errors": 1,
+  "transformed_solution": "Choosing 2 students from 5 can be counted as 5 * 4 = 20.\nSo the number of ways is 20.\n#### 20",
+  "transformed_answer": "20",
+  "wrong_steps": [1, 2],
+  "root_errors": [
+    {
+      "step": 1,
+      "type": "CPC",
+      "reason": "An unordered selection is incorrectly treated as an ordered arrangement.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 1,
+      "source_type": "CPC",
+      "affected_steps": [2],
+      "propagation_logic": "The incorrect counting principle in step 1 directly determines the final count in step 2."
+    }
+  ],
+  "description": "One root error is injected."
+}

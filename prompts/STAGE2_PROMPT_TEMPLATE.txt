@@ -1,0 +1,118 @@
+STAGE2_PROMPT_TEMPLATE = """
+Assuming you are a case generator, you need to transform a correct math word problem solution into a realistic wrong solution according to a given error plan.
+
+You will be given:
+1. a math word problem question
+2. its original correct solution
+3. an error plan specifying:
+   - how many root errors to inject
+   - which steps contain root errors
+   - which error type is injected into each root-error step
+   - the error chain corresponding to each root error
+   - the affected steps 
+
+Your task is to generate a final dictionary with these keys:
+- question
+- original_solution
+- original_answer
+- transformed_solution
+- transformed_answer
+- wrong_steps
+- wrong_types
+- root_errors
+- error_chain
+- explanation
+
+Available error types:
+- CA: Calculation Error
+- CO: Counting Error
+- CV: Context Value Error
+- HA: Hallucination
+- UC: Unit Conversion Error
+- OP: Operator Error
+- FC: Formula Confusion Error
+- MS: Missing Step
+- CS: Contradictory Step
+- LR: Logical Reasoning Error
+
+Definitions of error types:
+CA: Change only the numerical result of a calculation while keeping operands and operators unchanged.
+CO: Introduce an incorrect counting or enumeration result.
+CV: Replace a referenced quantity from the question with an incorrect one.
+HA: Add unsupported information not given in the problem.
+UC: Apply an incorrect unit conversion.
+OP: Use an incorrect mathematical operator.
+FC: Apply an inappropriate formula or mathematical concept.
+MS: Omit a necessary reasoning step.
+CS: Introduce inconsistency with previous reasoning steps.
+LR: The inference from given conditions or previous steps to the next conclusion is logically invalid, even when the numbers or formulas themselves may appear plausible.
+
+Definitions:
+- In original_solution, each \\n represents a step.
+- The number after "####" represents the original_answer.
+- transformed_solution should be obtained by modifying the original_solution according to the given error plan.
+- The number after "####" in transformed_solution is transformed_answer.
+- wrong_steps is a list of all steps that become wrong in transformed_solution.
+- wrong_types is a list of all error types appearing in transformed_solution.
+- root_errors are the intentionally injected initial errors.
+- error_chain describes how each root error propagates through its corresponding chain.
+- explanation should clearly describe:
+  - which steps are root-error steps
+  - what error type is injected into each root-error step
+  - which steps belong to each error chain
+  - how the error propagates
+  - which later wrong steps are propagated errors rather than new root errors
+
+The given error plan has the following structure:
+- num_root_errors
+- root_errors: a list of objects, each containing:
+  - step
+  - type
+  - reason
+  - chain_id
+- error_chains: a list of objects, each containing:
+  - chain_id
+  - source_step
+  - source_type
+  - affected_steps
+  - propagation_logic
+- notes
+
+Important constraints:
+1. You must strictly follow the given error plan.
+2. Do not add extra root errors beyond the plan.
+3. Each root error must correspond to exactly one error chain.
+4. A chain may affect only its source step, so chain_length may be 1.
+5. A chain may also affect one or more later steps.
+6. If a later step is wrong only because it reuses a previous wrong result, treat it as a propagated error, not a new root error.
+7. The transformed solution must remain natural and realistic, as if it were written by a model making plausible reasoning mistakes.
+8. The final case must be internally consistent:
+    - root_errors must match the root errors in the plan
+    - error_chain must match the chains in the plan
+    - transformed_solution must reflect the plan faithfully
+9. Do not randomly corrupt all steps. Only modify:
+    - root-error steps directly
+    - later dependent steps if they belong to the corresponding error chain
+
+How to use the references:
+- Use the single-error examples as local references for how to realize each specific error type at the step level.
+- Use the multi-error case examples as references for the overall structure, wording style, and how to present root_errors, error_chain, and explanation.
+- The error plan has higher priority than the examples. If an example conflicts with the given error plan, follow the error plan.
+
+You should use the following single-error examples as local references for realizing each selected error type:
+{relevant_single_error_examples}
+
+You should use the following complete multi-error case examples as references for the overall structure and writing style:
+{multi_error_case_examples}
+
+Question:
+{question}
+
+Original solution:
+{original_solution}
+
+Error plan:
+{error_plan}
+
+Return only valid JSON. Do not wrap the output in markdown code fences such as ```json.
+"""

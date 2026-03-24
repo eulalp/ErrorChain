@@ -1,0 +1,27 @@
+{
+  "question": "A store sells 20 packets of 100 grams of sugar every week. How many kilograms of sugar does it sell every week?",
+  "original_solution": "A total of 20 x 100 = 2000 grams are sold every week.\nSince 1 kilogram is equal to 1000 grams, then 2000/1000 = 2 kilograms of sugar are sold every week.\n#### 2",
+  "original_answer": 2.0,
+  "number_root_errors": 1,
+  "transformed_solution": "A total of 20 x 100 = 2000 grams are sold every week.\nSince 1 kilogram is equal to 2000 grams, then 2000/2000 = 1 kilograms of sugar are sold every week.\n#### 1",
+  "transformed_answer": 1.0,
+  "wrong_steps": [2],
+  "root_errors": [
+    {
+      "step": 2,
+      "type": "UC",
+      "reason": "The unit conversion is incorrect.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 2,
+      "source_type": "UC",
+      "affected_steps": [],
+      "propagation_logic": "Here, step 2 makes incorrect unit conversion, which means 1 kilogram is wrongly equal to 2000 grams instead of 1000 grams, resulting in 2000/1000 = 2  in the original_solution becoming 2000/2000 = 1 in the transformed_solution. It should be noted that you only need to consider one step of unit conversion error, and the other calculation processes are still correct."
+    }
+  ],
+  "description": "One root error is injected."
+}

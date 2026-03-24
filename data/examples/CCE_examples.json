@@ -1,0 +1,27 @@
+{
+  "question": "How many integer solutions does |x| = 3 have?",
+  "original_solution": "If |x| = 3, then x can be 3 or -3.\nSo there are 2 integer solutions.\n#### 2",
+  "original_answer": "2",
+  "number_root_errors": 1,
+  "transformed_solution": "If |x| = 3, then x = 3.\nSo there is 1 integer solution.\n#### 1",
+  "transformed_answer": "1",
+  "wrong_steps": [1, 2],
+  "root_errors": [
+    {
+      "step": 1,
+      "type": "CCE",
+      "reason": "Not all valid cases are considered.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 1,
+      "source_type": "CCE",
+      "affected_steps": [2],
+      "propagation_logic": "Because step 1 omits the valid case x = -3, step 2 reports an incomplete count of solutions."
+    }
+  ],
+  "description": "One root error is injected."
+}

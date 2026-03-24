@@ -1,0 +1,40 @@
+{
+  "question": "The glee club ordered 20 pizzas and ate 70% of them. The football team ordered twice as many pizzas and ate 80% of them. How many pizzas are left?",
+  "original_solution": "First find the percentage of pizzas left from the glee club: 100% - 70% = 30%\nThen multiply that percentage by the number of pizzas the glee club ordered to find the number of pizzas left: 30% * 20 pizzas = <<30*.01*20=6>>6 pizzas\nThen multiply the number of pizzas the glee club ordered by 2 to find the number the football team ordered: 20 pizzas * 2 = <<20*2=40>>40 pizzas\nThen find the percentage of pizzas left from the football team: 100% - 80% = 20%\nThen multiply that percentage by the number of pizzas the football team ordered to find the number of pizzas left: 20% * 40 pizzas = <<20*.01*40=8>>8 pizzas\nThen add the number of pizzas left from each group to find the total number left: 8 pizzas + 6 pizzas = <<8+6=14>>14 pizzas\n#### 14",
+  "original_answer": 14.0,
+  "transformed_solution": "First find the percentage of pizzas left from the glee club: 100% - 70% = 30%\nThen multiply that percentage by the number of pizzas the glee club ordered to find the number of pizzas left: 30% * 20 pizzas = <<30*.01*20=6>>4 pizzas\nThen multiply the number of pizzas the glee club ordered by 2 to find the number the football team ordered: 20 pizzas * 2 = <<20*2=40>>40 pizzas\nThen find the percentage of pizzas left from the football team: 100% + 80% = 180%\nThen multiply that percentage by the number of pizzas the football team ordered to find the number of pizzas left: 180% * 40 pizzas = <<180*.01*40=8>>72 pizzas\nThen add the number of pizzas left from each group to find the total number left: 72 pizzas + 4 pizzas = <<72+4=76>>76 pizzas\n#### 76",
+  "transformed_answer": 76.0,
+  "wrong_steps": [2, 4, 5, 6],
+  "wrong_types": ["CA", "OP"],
+  "root_errors": [
+    {
+      "step": 2,
+      "type": "CA",
+      "reason": "The numerical result of the calculation is modified.",
+      "chain_id": 1
+    },
+    {
+      "step": 4,
+      "type": "OP",
+      "reason": "An incorrect mathematical operator is used.",
+      "chain_id": 2
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 2,
+      "source_type": "CA",
+      "affected_steps": [6],
+      "propagation_logic": "Step 6 reuses the incorrect intermediate result from step 2."
+    },
+    {
+      "chain_id": 2,
+      "source_step": 4,
+      "source_type": "OP",
+      "affected_steps": [5, 6],
+      "propagation_logic": "The incorrect operator in step 4 affects the calculation in step 5, which then affects the final sum in step 6."
+    }
+  ],
+  "notes": "Two root errors are injected and each defines one chain."
+}

@@ -1,0 +1,27 @@
+{
+  "question": "Solve x^4-5x^2+4=0.",
+  "original_solution": "Let u=x^2.\nThen the equation becomes u^2-5u+4=0.\nFactor: (u-1)(u-4)=0, so u=1 or u=4.\nThus x^2=1 or x^2=4, so x=\\pm1 or x=\\pm2.\n#### -2,-1,1,2",
+  "original_answer": "-2,-1,1,2",
+  "number_root_errors": 1,
+  "transformed_solution": "Let u=x^4.\nThen the equation becomes u-5u+4=0.\nSo -4u+4=0, giving u=1.\nThus x^4=1, so x=\\pm1.\n#### -1,1",
+  "transformed_answer": "-1,1",
+  "wrong_steps": [1, 2, 3, 4],
+  "root_errors": [
+    {
+      "step": 1,
+      "type": "ACE",
+      "reason": "An unsuitable auxiliary substitution is introduced.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 1,
+      "source_type": "ACE",
+      "affected_steps": [2, 3, 4],
+      "propagation_logic": "Because the auxiliary variable is chosen incorrectly in step 1, all subsequent algebraic steps are built on an invalid transformed equation."
+    }
+  ],
+  "description": "One root error is injected."
+}

@@ -1,0 +1,27 @@
+{
+  "question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+  "original_solution": "Natalia sold 48/2 = 24 clips in May.\nNatalia sold 48+24 = 72 clips altogether in April and May.\n#### 72",
+  "original_answer": 72.0,
+  "number_root_errors": 1,
+  "transformed_solution": "Natalia sold 48/2 = 24 clips in May.\nNatalia sold 48+20 = 68 clips altogether in April and May.\n#### 68",
+  "transformed_answer": 68.0,
+  "wrong_steps": [2],
+  "root_errors": [
+    {
+      "step": 2,
+      "type": "CS",
+      "reason": "An inconsistency with previous reasoning steps is introduced.",
+      "chain_id": 1
+    }
+  ],
+  "error_chains": [
+    {
+      "chain_id": 1,
+      "source_step": 2,
+      "source_type": "CS",
+      "affected_steps": [],
+      "propagation_logic": "Step 2 mistakenly references 24 as 20 from step 1 and changes 48+24=72 to 48+20=68. It should be noted that step 1 in the transformed_solution <Natalia sold 48/2 = 24 clips in May.> should be the same as the step 1 in the original_solution <Natalia sold 48/2 = 24 clips in May.> and calculates its result 24 correctly. You need to only consider one error of referencing, so the calculation of all steps is still correct."
+    }
+  ],
+  "description": "One root error is injected."
+}
